@@ -1,0 +1,198 @@
+/*-- scss:defaults --*/
+
+// Palette
+$awz-red: #e10600;
+$awz-red-dark: #8a0400;
+$awz-black: #0a0a0a;
+$awz-panel: #141414;
+$awz-text: #f2f2f2;
+$awz-muted: #a3a3a3;
+
+// Fonts
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap');
+$font-family-sans-serif: "Inter", "Segoe UI", system-ui, sans-serif;
+$headings-font-family: "Oswald", "Arial Narrow", Impact, sans-serif;
+$headings-font-weight: 700;
+
+// Core colors
+$body-bg: $awz-black;
+$body-color: $awz-text;
+$primary: $awz-red;
+$link-color: #ff3b30;
+$link-hover-color: #ffffff;
+$text-muted: $awz-muted;
+
+// Navbar & footer
+$navbar-bg: #000000;
+$navbar-fg: $awz-text;
+$navbar-hl: $awz-red;
+$footer-bg: #000000;
+$footer-fg: $awz-muted;
+
+// Hard angles everywhere
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$enable-rounded: false;
+$enable-shadows: false;
+
+// TOC / callouts
+$toc-color: $awz-red;
+$callout-color-note: $awz-red;
+
+/*-- scss:rules --*/
+
+// ---- Background planes -------------------------------------------------
+body {
+  background-color: $awz-black;
+  background-image:
+    // thin red slash across the top right
+    linear-gradient(200deg, transparent 0 18%, rgba($awz-red, 0.9) 18% 18.6%, transparent 18.6%),
+    // translucent red plane cutting through the middle
+    linear-gradient(115deg, transparent 0 64%, rgba($awz-red, 0.12) 64% 76%, transparent 76%),
+    // dark-red plane in the lower left
+    linear-gradient(155deg, transparent 0 58%, rgba($awz-red-dark, 0.25) 58% 100%),
+    // charcoal plane top left
+    linear-gradient(135deg, #161616 0 30%, transparent 30%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+// ---- Navbar -------------------------------------------------------------
+.navbar {
+  border-bottom: 3px solid $awz-red;
+  font-family: $headings-font-family;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .nav-link {
+    position: relative;
+    &:hover, &.active {
+      color: #fff !important;
+      background: $awz-red;
+      clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    }
+  }
+}
+
+// ---- Title block: a slanted red plane ------------------------------------
+#title-block-header {
+  position: relative;
+  padding: 2rem 0 1.5rem;
+  margin-bottom: 2rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 -2rem 0 -2rem;
+    background: linear-gradient(100deg, $awz-red 0 55%, $awz-red-dark 55% 100%);
+    clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+    z-index: -1;
+  }
+
+  .title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin: 0;
+    padding-left: 0.5rem;
+  }
+
+  .subtitle {
+    font-family: $headings-font-family;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #000;
+    padding-left: 0.5rem;
+  }
+}
+
+// ---- Headings -------------------------------------------------------------
+h2, .h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: none !important;
+  padding-left: 1.1rem;
+  position: relative;
+  margin-top: 2.5rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    width: 0.55rem;
+    height: 0.9em;
+    background: $awz-red;
+    transform: skewX(-20deg);
+  }
+}
+
+strong { color: #fff; }
+
+// ---- Callout (definition box): angled panel -----------------------------
+div.callout {
+  background: $awz-panel !important;
+  border: none !important;
+  border-left: 6px solid $awz-red !important;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+  padding: 0.5rem 1rem;
+
+  .callout-title-container, .callout-header {
+    font-family: $headings-font-family;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $awz-red;
+  }
+}
+
+// ---- Pictures: cut corners and a red edge -------------------------------
+main img, .quarto-figure img {
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+  border-bottom: 4px solid $awz-red;
+}
+
+.figure-caption, figcaption {
+  font-family: $headings-font-family;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $awz-muted !important;
+}
+
+// ---- Lists: red angled markers -------------------------------------------
+main ul {
+  list-style: none;
+  padding-left: 1.2rem;
+
+  li {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      left: -1.1rem;
+      top: 0.55em;
+      width: 0.55rem;
+      height: 0.55rem;
+      background: $awz-red;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+  }
+}
+
+// Don't style the table-of-contents list like content bullets
+#TOC ul li::before, nav ul li::before { display: none; }
+
+// ---- Footer -----------------------------------------------------------------
+.nav-footer {
+  border-top: 3px solid $awz-red;
+  font-family: $headings-font-family;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}

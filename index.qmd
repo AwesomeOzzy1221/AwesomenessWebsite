@@ -1,0 +1,34 @@
+---
+title: "Awesomesomeness"
+subtitle: "A website by AwesomeAwzy"
+---
+
+Welcome! This website is dedicated to **Awesomesomeness**, and it was made by **AwesomeAwzy**.
+
+![](images/awesome-star.svg){fig-alt="A smiling golden star shining in a starry sky" width="80%" fig-align="center"}
+
+## What is Awesomesomeness?
+
+::: {.callout-note appearance="simple"}
+## Definition
+
+**Awesomesomeness** *(noun)* /ˈɔː.səm.səm.nəs/
+
+The state or quality of being so awesome that the word "awesome" has to be said twice. It goes beyond ordinary awesomeness into its most complete and wonderful form.
+:::
+
+*Example:* "The sunset, the music, and the pizza all at once? That was pure Awesomesomeness."
+
+## Signs of Awesomesomeness
+
+- You finish something and immediately want to tell everyone about it.
+- Good things keep happening, one after another.
+- Plain "awesome" no longer feels like a big enough word.
+
+## Gallery
+
+::: {layout-ncol=2}
+![The Trophy of Awesomesomeness](images/awesome-trophy.svg){fig-alt="A golden trophy labeled #1 AWESOME"}
+
+![The Statue of Awesomesomeness](images/awesome-statue.svg){fig-alt="A stone statue on a pedestal labeled AWESOMENESS, holding a golden star above its head"}
+:::

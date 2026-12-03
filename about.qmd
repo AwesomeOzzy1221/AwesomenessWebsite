@@ -1,0 +1,13 @@
+---
+title: "About"
+---
+
+![](images/awesomeawzy-logo.svg){fig-alt="AwesomeAwzy logo" width="150" fig-align="center"}
+
+## About this site
+
+This website is all about **Awesomesomeness**: what it means, how to spot it, and how to bring more of it into everyday life.
+
+## About the author
+
+This website is by **AwesomeAwzy**, who believes the world could always use a little more Awesomesomeness.
